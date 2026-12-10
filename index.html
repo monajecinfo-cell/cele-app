@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Célè Volontariat</title>
+<meta name="description" content="Application de coordination des volontaires du Célè Volontariat (MoNaJeC)">
+<meta name="theme-color" content="#183478">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Célè">
+<style>
+:root{
+  --navy:#183478; --navy2:#0f2457; --or:#d4a017; --fond:#f2f4f9; --carte:#fff;
+  --texte:#1b2333; --gris:#6b7385; --ligne:#e2e6ef; --rouge:#c62828; --vert:#1f8a4c; --orange:#e07b12;
+  --rayon:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);
+  font-size:16px;line-height:1.4;-webkit-tap-highlight-color:transparent;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+#topbar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;
+  padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top))}
+#topbar img{width:36px;height:36px;border-radius:50%;background:#fff}
+#topbar .t1{font-weight:700;font-size:17px;line-height:1.1}
+#topbar .t2{font-size:12px;opacity:.85}
+#topbar .esp{flex:1}
+#reseau{font-size:12px;padding:4px 9px;border-radius:20px;background:rgba(255,255,255,.15);white-space:nowrap}
+#reseau.hors{background:#c62828}
+#bandeau{display:none;background:#fff3cd;color:#6b4e00;font-size:14px;padding:8px 14px;border-bottom:1px solid #f0dc9a}
+#bandeau.on{display:block}
+main{max-width:640px;margin:0 auto;padding:14px}
+h2{font-size:19px;margin:6px 0 12px}
+h3{font-size:16px;margin:0 0 8px}
+.carte{background:var(--carte);border-radius:var(--rayon);padding:14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(20,30,60,.08)}
+.carte.urgent{border-left:5px solid var(--rouge)}
+.petit{font-size:13px;color:var(--gris)}
+.ligne{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.esp{flex:1}
+.pastille{display:inline-block;padding:3px 10px;border-radius:20px;font-size:13px;font-weight:600;color:#fff}
+.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;background:#eef1f7;color:#334}
+.badge.rouge{background:#fde3e3;color:#a11}
+.badge.vert{background:#dff3e7;color:#16623a}
+.badge.orange{background:#fdebd6;color:#8a4a06}
+.badge.bleu{background:#dde8fb;color:#1a4aa0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 16px;
+  font-weight:600;background:var(--navy);color:#fff;cursor:pointer;min-height:46px;text-decoration:none}
+.btn.large{width:100%}
+.btn.sec{background:#e9edf6;color:var(--navy)}
+.btn.rouge{background:var(--rouge)}
+.btn.vert{background:var(--vert)}
+.btn.or{background:var(--or);color:#1b1b1b}
+.btn.mini{padding:7px 11px;min-height:36px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.5}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+input[type=text],input[type=tel],input[type=password],input[type=search],select,textarea{width:100%;padding:12px;border:1px solid #cfd5e3;
+  border-radius:10px;background:#fff;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+.coche{display:flex;align-items:center;gap:10px;font-weight:500;margin:8px 0}
+.coche input{width:22px;height:22px}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choix{border:2px solid var(--ligne);background:#fff;border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;font-weight:600;font-size:14px}
+.choix .ic{display:block;font-size:24px;margin-bottom:4px}
+.choix.on{border-color:var(--navy);background:#e8eefc}
+.choix.on.rouge{border-color:var(--rouge);background:#fde8e8}
+.info{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+.info dt{color:var(--gris)}
+.info dd{margin:0;font-weight:600}
+.annonce p{margin:6px 0 0;white-space:pre-wrap}
+.gestes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.geste{background:#f4f6fb;border-radius:10px;padding:10px}
+.geste b{display:block;color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 1px 3px rgba(20,30,60,.08)}
+.stat b{display:block;font-size:22px}
+.onglets{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.onglets button{border:0;background:#e3e8f3;border-radius:20px;padding:8px 14px;font-weight:600;white-space:nowrap}
+.onglets button.on{background:var(--navy);color:#fff}
+.membre{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ligne);cursor:pointer}
+.membre:last-child{border-bottom:0}
+.rond{width:12px;height:12px;border-radius:50%;flex:none}
+#tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fff;border-top:1px solid var(--ligne);display:flex;
+  padding-bottom:env(safe-area-inset-bottom)}
+#tabs button{flex:1;border:0;background:none;padding:8px 2px 9px;font-size:11.5px;font-weight:600;color:var(--gris);display:flex;
+  flex-direction:column;align-items:center;gap:2px;min-height:60px;cursor:pointer}
+#tabs button .ic{font-size:21px;line-height:1.1}
+#tabs button.on{color:var(--navy)}
+#tabs button.sig .ic{background:var(--rouge);color:#fff;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:18px}
+#tabs .nb{background:var(--rouge);color:#fff;border-radius:10px;font-size:10px;padding:0 5px;margin-left:2px}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1b2333;color:#fff;
+  padding:11px 16px;border-radius:12px;font-size:15px;max-width:92%;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+#toast.on{opacity:1}
+#modal{position:fixed;inset:0;background:rgba(10,18,40,.55);z-index:40;display:none;align-items:flex-end;justify-content:center}
+#modal.on{display:flex}
+#modal .boite{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.connexion{max-width:420px;margin:30px auto;text-align:center}
+.connexion img{width:120px;height:120px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.connexion .carte{text-align:left}
+.pin{font-size:34px;letter-spacing:8px;font-weight:800;text-align:center;color:var(--navy);margin:10px 0}
+.erreur{color:var(--rouge);font-weight:600;margin-top:10px}
+.vide{color:var(--gris);text-align:center;padding:14px}
+hr{border:0;border-top:1px solid var(--ligne);margin:12px 0}
+.jauge{height:8px;background:#e6e9f2;border-radius:6px;overflow:hidden;margin-top:4px}
+.jauge i{display:block;height:100%}
+</style>
+</head>
+<body>
+<header id="topbar" hidden>
+  <img src="icons/icon-192.png" alt="">
+  <div><div class="t1">Célè Volontariat</div><div class="t2" id="qui"></div></div>
+  <div class="esp"></div>
+  <span id="reseau">● En ligne</span>
+</header>
+<div id="bandeau">Hors connexion : vous voyez les dernières informations reçues. Vos signalements partiront dès le retour du réseau.</div>
+<main id="app"><p class="vide">Chargement…</p></main>
+<nav id="tabs" hidden></nav>
+<div id="modal"><div class="boite" id="modal-boite"></div></div>
+<div id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
